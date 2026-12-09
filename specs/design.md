@@ -167,26 +167,44 @@ SQLite tables:
 
 **Profiles** (`profiles.py`). A profile has feature flags and display settings. Presets are named starting points; combining presets takes the union of flags and, for numeric display settings, the larger value (R3.2).
 
-| Feature or setting | Autism | ADHD | Dyslexia |
-|---|---|---|---|
-| Show simplified sentences | on | on | on |
-| Inline literal meanings for figurative language | **on** | off | off |
-| Inline implicit-meaning notes | **on** | off | off |
-| Section preview at top | **on** | **on** | off |
-| Key points at end | on | **on** | on |
-| Glossary panel | open | closed | closed |
-| Steps as numbered list | on | on | on |
-| Chunked view | off | **on (3 sentences)** | off |
-| Focus mode | off | **on** | off |
-| Reading ruler | off | off | **on** |
-| Low-sensory theme | **on** | off | off |
-| Font | system sans | system sans | **Atkinson Hyperlegible** |
-| Letter / word spacing | normal | normal | **+0.05em / +0.15em** |
-| Line height | 1.6 | 1.6 | **1.8** |
-| Max line length | 70ch | 65ch | **60ch** |
-| Text-to-speech controls | shown | shown | **shown, prominent** |
+| Feature or setting | Autism | ADHD | Dyslexia | Evidence |
+|---|---|---|---|---|
+| Show simplified sentences | on | on | on | **None** for ADHD; mixed for dyslexia [D9]; no autistic-reader study of LLM-simplified academic text |
+| Inline literal meanings for figurative language | **on** | off | off | Plausible: literal interpretation of figurative language in autism is well described; no reading-outcome study of this feature |
+| Inline implicit-meaning notes | **on** | off | off | Plausible (inference difficulty in autism); untested as a feature |
+| Section preview at top | **on** | **on** | off | Some: advance and graphic organisers, modest effects, including for students with learning disabilities [G1, G2] |
+| Key points at end | on | **on** | on | Some: general summarisation research; not condition-specific |
+| Glossary panel | open | closed | closed | Plausible; not condition-specific |
+| Steps as numbered list | on | on | on | Guideline (plain-language and easy-to-read guidance) |
+| Chunked view | off | **on (3 sentences)** | off | Some: segmenting principle for learners in general [G3]; **3 is our own choice**, nothing ADHD-specific |
+| Focus mode | off | **on** | off | Plausible: indirect evidence that visual clutter harms attention [G4]; no ADHD reading study |
+| Reading ruler | off | off | **on** | **None** found; common in reading tools; keep optional |
+| Low-sensory theme | **on** | off | off | Plausible (sensory sensitivity in autism); untested as a feature |
+| Font | system sans | system sans | **Atkinson Hyperlegible** | Plain sans-serif, roman fonts read better [D3]; Verdana and Arial were tested, Atkinson was not (designed for low vision); "dyslexia fonts" show no benefit [D4] |
+| Font size | 1.0rem | 1.0rem | **1.2rem** | **Study:** larger text improved reading for dyslexic readers [D2] |
+| Letter / word spacing | normal | normal | **+0.12em / +0.15em** | **Study:** extra letter spacing improved speed and accuracy in dyslexic children [D1] (about 0.15–0.2em tested); replications mixed |
+| Line height | 1.6 | 1.6 | **1.8** | Guideline [D6]; line spacing showed no significant effect in [D2] |
+| Max line length | 70ch | 65ch | **60ch** | Guideline [D6]; short lines helped some dyslexic readers [D7] |
+| Background | white | white | **cream** | Guideline [D6]; warm tints read better than cool ones [D5], so cream and peach are listed first; coloured overlays have weak evidence |
+| Text-to-speech controls | shown | shown | **shown, prominent** | **Meta-analysis:** small-to-moderate comprehension gains for students with reading disabilities [D8] |
 
-These defaults are a starting hypothesis, to be checked with readers (requirements, open question 4).
+These defaults are a starting hypothesis, to be checked with readers (requirements, open question 4). The evidence column is a summary written from memory of the literature on 2026-12-09; **verify each source before citing it externally**. Where it says "plausible" or "none", the setting stays on only until the pilot (Stage 2) measures it.
+
+Sources referred to above:
+
+- [D1] Zorzi et al. (2012), "Extra-large letter spacing improves reading in dyslexia", *PNAS*.
+- [D2] Rello, Pielot & Marcos (2016), font size and line spacing for readers with dyslexia, CHI.
+- [D3] Rello & Baeza-Yates (2013), "Good fonts for dyslexia", ASSETS.
+- [D4] Wery & Diliberto (2017), and Kuster et al. (2018): dyslexia-specific fonts gave no reading benefit.
+- [D5] Rello & Bigham (2017), "Good background colors for readers", ASSETS.
+- [D6] British Dyslexia Association, Dyslexia Style Guide.
+- [D7] Schneps et al. (2013), short lines on e-readers and reading in dyslexia, *PLOS ONE*.
+- [D8] Wood, Moxley, Tighe & Wagner (2018), meta-analysis of text-to-speech and read-aloud for students with reading disabilities, *Journal of Learning Disabilities*.
+- [D9] LLM-based adaptation for dyslexic readers: LARF (CHI EA 2025) and DFT-GEN (2026) favour changes that keep the original content; see `research_notes/LLM selection for NeuriRead/research_evidence_and_evals.md`.
+- [G1] Ausubel's advance organisers; later meta-analyses report modest effects.
+- [G2] Dexter & Hughes (2011), meta-analysis of graphic organisers for students with learning disabilities.
+- [G3] Mayer, segmenting principle (multimedia learning).
+- [G4] Fisher, Godwin & Seltman (2014), visual environment and attention in young children, *Psychological Science*.
 
 **HTML** (`html.py`, `templates/`). The renderer walks the section's blocks. For each paragraph it emits both the adapted and the original sentences, with `data-sid` attributes; CSS shows one or the other (R11.1, R11.2). Flagged sentences get a visible marker and a short note (R11.3). Notes for figurative language and implicit meaning are rendered as inline `<span>` elements that the profile shows or hides. Passthrough blocks are rendered as they are.
 

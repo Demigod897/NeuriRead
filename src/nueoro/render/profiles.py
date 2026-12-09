@@ -14,7 +14,15 @@ from nueoro.models import PresetName, Profile
 SYSTEM_SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
 ATKINSON = f'"Atkinson Hyperlegible", Verdana, {SYSTEM_SANS}'
 
-FONTS = {"system": SYSTEM_SANS, "atkinson": ATKINSON, "verdana": f"Verdana, {SYSTEM_SANS}"}
+# Verdana and Arial are among the fonts Rello & Baeza-Yates (2013) found easier for dyslexic
+# readers. Atkinson Hyperlegible was designed for low vision: a plain sans-serif, but not tested
+# for dyslexia.
+FONTS = {
+    "system": SYSTEM_SANS,
+    "atkinson": ATKINSON,
+    "verdana": f"Verdana, {SYSTEM_SANS}",
+    "arial": f"Arial, Helvetica, {SYSTEM_SANS}",
+}
 
 # Feature flags. chunk_size 0 means the chunked view is off.
 BASE_FEATURES: dict[str, bool | int] = {
@@ -40,7 +48,7 @@ BASE_DISPLAY: dict[str, str | float] = {
     "word_spacing": 0.0,  # em
     "line_height": 1.6,
     "measure": 70,  # ch (max line length)
-    "bg": "default",  # default | cream | blue | grey
+    "bg": "default",  # default | cream | peach | grey | blue
 }
 
 PRESETS: dict[str, dict[str, dict[str, Any]]] = {
@@ -58,11 +66,13 @@ PRESETS: dict[str, dict[str, dict[str, Any]]] = {
         "features": {"preview": True, "chunk_size": 3, "focus_mode": True},
         "display": {"measure": 65},
     },
+    # Evidence notes for these values: design.md §4.7.
     "dyslexia": {
         "features": {"reading_ruler": True, "tts_prominent": True},
         "display": {
             "font": "atkinson",
-            "letter_spacing": 0.05,
+            "font_size": 1.2,  # larger text helped (Rello et al. 2016)
+            "letter_spacing": 0.12,  # extra letter spacing helped (Zorzi et al. 2012)
             "word_spacing": 0.15,
             "line_height": 1.8,
             "measure": 60,
@@ -114,9 +124,11 @@ DEFAULT_PROFILE = build_profile(["autism"])
 
 BACKGROUNDS = {
     "default": ("#ffffff", "#1a1a1a"),
+    # Warm tints first: Rello & Bigham (2017) found warm backgrounds easier than cool ones.
     "cream": ("#fbf6e9", "#1f1b16"),
-    "blue": ("#eaf2fb", "#14202e"),
+    "peach": ("#fef3e8", "#1f1b16"),
     "grey": ("#efefef", "#1a1a1a"),
+    "blue": ("#eaf2fb", "#14202e"),
     "muted": ("#f5f3ee", "#262626"),  # low-sensory theme on the default background
 }
 

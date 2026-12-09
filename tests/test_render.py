@@ -17,6 +17,7 @@ def test_presets():
     assert not h.features["figurative_inline"] and h.display["measure"] == 65
     d = build_profile(["dyslexia"])
     assert d.display["font"] == "atkinson" and d.display["line_height"] == 1.8
+    assert d.display["font_size"] == 1.2 and d.display["letter_spacing"] == 0.12
     assert d.features["reading_ruler"] and d.features["tts_prominent"]
 
 
@@ -27,6 +28,7 @@ def test_combined_presets_union():
     assert p.display["measure"] == 65
     all3 = build_profile(["autism", "adhd", "dyslexia"])
     assert all3.display["measure"] == 60 and all3.display["line_height"] == 1.8
+    assert all3.display["font_size"] == 1.2  # numeric settings take the larger value
 
 
 def test_overrides():

@@ -25,7 +25,7 @@
   --border: #6b7280;
   --focus: #b45309;
   --speaking: #fde68a;
-  --dim: #6b7079;         /* 4.9:1 on white, 4.6:1 on cream */
+  --dim: #6b7079;         /* 4.9:1 on white, 4.6:1 on cream, 4.55:1 on peach */
 }
 
 * { box-sizing: border-box; }

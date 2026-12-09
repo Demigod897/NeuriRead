@@ -15,10 +15,11 @@
     system: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
     atkinson: '"Atkinson Hyperlegible", Verdana, system-ui, sans-serif',
     verdana: "Verdana, system-ui, sans-serif",
+    arial: "Arial, Helvetica, system-ui, sans-serif",
   };
   const BACKGROUNDS = {
-    default: ["#ffffff", "#1a1a1a"], cream: ["#fbf6e9", "#1f1b16"], blue: ["#eaf2fb", "#14202e"],
-    grey: ["#efefef", "#1a1a1a"], muted: ["#f5f3ee", "#262626"],
+    default: ["#ffffff", "#1a1a1a"], cream: ["#fbf6e9", "#1f1b16"], peach: ["#fef3e8", "#1f1b16"],
+    grey: ["#efefef", "#1a1a1a"], blue: ["#eaf2fb", "#14202e"], muted: ["#f5f3ee", "#262626"],
   };
   const TAKE_MIN = new Set(["measure"]);
 
