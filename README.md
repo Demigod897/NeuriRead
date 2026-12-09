@@ -17,6 +17,30 @@ uv run nueoro serve          # open http://127.0.0.1:8000 and upload a chapter
 
 No API key yet? `LLM_PROVIDER=fake uv run nueoro serve` runs offline and returns the text unchanged.
 
+## Plan
+
+**The LLM writes content as data. Python decides how it is shown.** We start with LLM API calls as a proof of concept and later fine-tune a small open model for the task.
+
+```
+upload -> Python: parse, split into sections and sentences, extract key terms
+       -> LLM: language tasks only, returns JSON
+       -> Python: check the output (retry or fall back to the original)
+       -> store once per section
+       -> Python: render for each reader's profile (no further LLM calls)
+```
+
+Presets (Autism, ADHD, Dyslexia) are starting points: readers combine them and switch any feature on or off. Autism comes first, because its needs are mostly language-level, where an LLM adds something existing reading tools do not.
+
+| Stage | Goal | Status |
+|---|---|---|
+| 1. Proof of concept | Adapt one chapter faithfully: two JSON calls per section, Python checks, fallback, HTML per preset | Built; 20-section evaluation set still to do |
+| 2. MVP reader | Real students can use it: upload, progress, cache, reader features, privacy; pilot with students | Built; pilot and co-design still to do |
+| 3. Training dataset | 3,000 to 10,000 validated, reviewed examples from a large teacher model | Not started |
+| 4. Fine-tune a small model | 3B to 8B open model with QLoRA, served with vLLM; hybrid routing with the large model | Not started (plugs in via `openai_compat`) |
+| 5. Scale | Review portal, claim-level checks, OCR, more subjects and languages, licensing review | Not started |
+
+Details and "done when" criteria for each stage: [PLAN.md](PLAN.md).
+
 ## Setup
 
 Needs [uv](https://docs.astral.sh/uv/). Python 3.12 is installed by uv.
