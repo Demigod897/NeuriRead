@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+{% if inline_css %}<style>{{ inline_css }}</style>{% else %}<link rel="stylesheet" href="{{ static_url }}/reader.css">{% endif %}
+</head>
+{% macro unit(s) -%}
+{%- if s.flagged -%}
+<span class="nr-unit" data-sid="{{ s.id }}"><span class="nr-s nr-flagged">{{ s.original }}</span> <span class="nr-flag-note" role="note"><span aria-hidden="true">⚑</span> Not adapted: shown as in the original.</span></span>
+{%- elif s.adapted is none -%}
+<span class="nr-unit" data-sid="{{ s.id }}"><span class="nr-s">{{ s.original }}</span></span>
+{%- else -%}
+<span class="nr-unit" data-sid="{{ s.id }}"><span class="nr-s">{{ s.adapted.simplified }}</span>
+{%- for f in s.adapted.figurative %} <span class="nr-note nr-fig"><span class="nr-note-label">Literal meaning:</span> “{{ f.phrase }}” means {{ f.literal }}</span>{% endfor %}
+{%- if s.adapted.implicit %} <span class="nr-note nr-implicit"><span class="nr-note-label">Implied:</span> {{ s.adapted.implicit }}</span>{% endif -%}
+</span>
+{%- endif -%}
+{%- endmacro %}
+{% macro original(s) -%}
+<span class="nr-unit" data-sid="{{ s.id }}"><span class="nr-s">{{ s.original }}</span></span>
+{%- endmacro %}
+<body class="{{ body_classes }}" style="{{ css_vars }}">
+<a class="nr-skip" href="#nr-main">Skip to text</a>
+<header class="nr-toolbar" role="toolbar" aria-label="Reading tools">
+  <span class="nr-doc-title">{{ title }}</span>
+  <button type="button" id="nr-global-toggle" aria-pressed="{{ 'true' if profile.features.simplified else 'false' }}">Adapted text</button>
+  <button type="button" id="nr-glossary-toggle" aria-controls="nr-glossary" aria-expanded="{{ 'true' if profile.features.glossary_open else 'false' }}">Glossary</button>
+  <button type="button" id="nr-settings-toggle" aria-controls="nr-settings" aria-expanded="false">Settings</button>
+  <span class="nr-tts" role="group" aria-label="Read aloud">
+    <button type="button" id="nr-tts-prev" aria-label="Previous sentence">◀</button>
+    <button type="button" id="nr-tts-play" aria-pressed="false">Read aloud</button>
+    <button type="button" id="nr-tts-next" aria-label="Next sentence">▶</button>
+    <label for="nr-tts-rate">Speed</label>
+    <select id="nr-tts-rate">
+      <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+      <option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option>
+    </select>
+  </span>
+  <span class="nr-chunk-nav" role="group" aria-label="Chunks">
+    <button type="button" id="nr-chunk-prev">Previous part</button>
+    <progress id="nr-chunk-progress" max="1" value="0" aria-label="Reading progress"></progress>
+    <span id="nr-chunk-label"></span>
+    <button type="button" id="nr-chunk-next">Next part</button>
+  </span>
+</header>
+
+<div class="nr-layout">
+<main id="nr-main" tabindex="-1">
+<h1>{{ title }}</h1>
+{% if total_flagged %}
+<p class="nr-flag-summary" role="note"><span aria-hidden="true">⚑</span> {{ total_flagged }} sentence{{ 's' if total_flagged != 1 }} in this document could not be adapted safely and {{ 'are' if total_flagged != 1 else 'is' }} shown as in the original.</p>
+{% endif %}
+{% for sec in sections %}
+{% set aids = sec.adaptation.aids if sec.adaptation else none %}
+<section class="nr-section" id="{{ sec.id }}" aria-labelledby="{{ sec.id }}-h">
+  <h2 id="{{ sec.id }}-h" class="nr-block nr-heading">{{ sec.heading }}</h2>
+  {% if sec.flagged_count %}
+  <p class="nr-flag-summary" role="note"><span aria-hidden="true">⚑</span> {{ sec.flagged_count }} sentence{{ 's' if sec.flagged_count != 1 }} in this section {{ 'were' if sec.flagged_count != 1 else 'was' }} not adapted.</p>
+  {% endif %}
+  {% if aids and aids.preview %}
+  <aside class="nr-block nr-preview" aria-labelledby="{{ sec.id }}-pv"><h3 id="{{ sec.id }}-pv">What this section covers</h3><p>{{ aids.preview }}</p></aside>
+  {% endif %}
+  {% for b in sec.blocks %}
+  {% if b.type == "paragraph" %}
+  <div class="nr-block nr-para">
+    <p class="nr-adapted">{% for s in b.sentences %}{{ unit(s) }} {% endfor %}</p>
+    <p class="nr-original">{% for s in b.sentences %}{{ original(s) }} {% endfor %}</p>
+    <button type="button" class="nr-para-toggle" aria-pressed="false">Show original</button>
+  </div>
+  {% elif b.type == "list" %}
+  <div class="nr-block nr-para nr-list">
+    <ul class="nr-adapted">{% for item in b.items %}<li>{% for s in item %}{{ unit(s) }} {% endfor %}</li>{% endfor %}</ul>
+    <ul class="nr-original">{% for item in b.items %}<li>{% for s in item %}{{ original(s) }} {% endfor %}</li>{% endfor %}</ul>
+    <button type="button" class="nr-para-toggle" aria-pressed="false">Show original</button>
+  </div>
+  {% elif b.type == "heading" %}
+  <h{{ b.level }} class="nr-block nr-heading">{{ b.text }}</h{{ b.level }}>
+  {% elif b.type == "equation" %}
+  <div class="nr-block nr-eq" role="math" aria-label="{{ b.passthrough }}"><code>{{ b.passthrough }}</code></div>
+  {% elif b.type == "table" %}
+  <div class="nr-block nr-table" role="region" aria-label="Table" tabindex="0">{{ b.passthrough }}</div>
+  {% elif b.type == "figure" %}
+  <figure class="nr-block nr-figure"><figcaption>{{ b.passthrough }}</figcaption></figure>
+  {% endif %}
+  {% endfor %}
+  {% if aids and aids.steps %}
+  <section class="nr-block nr-steps" aria-labelledby="{{ sec.id }}-st"><h3 id="{{ sec.id }}-st">Step by step</h3>
+    <ol>{% for step in aids.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+  </section>
+  {% endif %}
+  {% if aids and aids.key_points %}
+  <aside class="nr-block nr-keypoints" aria-labelledby="{{ sec.id }}-kp"><h3 id="{{ sec.id }}-kp">Key points</h3>
+    <ul>{% for k in aids.key_points %}<li>{{ k }}</li>{% endfor %}</ul>
+  </aside>
+  {% endif %}
+</section>
+{% endfor %}
+</main>
+
+<aside id="nr-glossary" class="nr-panel nr-glossary" aria-labelledby="nr-glossary-h">
+  <h2 id="nr-glossary-h">Glossary</h2>
+  {% if glossary %}
+  {% for heading, entries in glossary %}
+  <h3>{{ heading }}</h3>
+  <dl>{% for g in entries %}<dt>{{ g.term }}</dt><dd>{{ g.definition }}</dd>{% endfor %}</dl>
+  {% endfor %}
+  {% else %}<p>No glossary yet.</p>{% endif %}
+</aside>
+</div>
+
+<div id="nr-settings" class="nr-panel nr-settings" role="dialog" aria-labelledby="nr-settings-h" hidden>
+  <h2 id="nr-settings-h">Reading settings</h2>
+  <form id="nr-settings-form">
+    <fieldset><legend>Start from a preset (you can combine them)</legend>
+      <label><input type="checkbox" name="preset" value="autism"> Autism</label>
+      <label><input type="checkbox" name="preset" value="adhd"> ADHD</label>
+      <label><input type="checkbox" name="preset" value="dyslexia"> Dyslexia</label>
+    </fieldset>
+    <fieldset><legend>Features</legend>
+      <label><input type="checkbox" name="f:simplified"> Show simplified sentences</label>
+      <label><input type="checkbox" name="f:figurative_inline"> Explain figurative language inline</label>
+      <label><input type="checkbox" name="f:implicit_inline"> Show implied meaning inline</label>
+      <label><input type="checkbox" name="f:preview"> Section preview at the top</label>
+      <label><input type="checkbox" name="f:key_points"> Key points at the end</label>
+      <label><input type="checkbox" name="f:steps"> Step-by-step lists</label>
+      <label><input type="checkbox" name="f:glossary_open"> Glossary panel open</label>
+      <label><input type="checkbox" name="f:focus_mode"> Focus mode (dim other paragraphs)</label>
+      <label><input type="checkbox" name="f:reading_ruler"> Reading ruler</label>
+      <label><input type="checkbox" name="f:low_sensory"> Low-sensory colours, no animation</label>
+      <label><input type="checkbox" name="f:tts_prominent"> Large read-aloud controls</label>
+      <label>Chunked view: sentences per part (0 = off) <input type="number" name="f:chunk_size" min="0" max="20" step="1"></label>
+    </fieldset>
+    <fieldset><legend>Display</legend>
+      <label>Font <select name="d:font"><option value="system">System sans-serif</option><option value="atkinson">Atkinson Hyperlegible</option><option value="verdana">Verdana</option></select></label>
+      <label>Text size <input type="range" name="d:font_size" min="0.8" max="2" step="0.05"></label>
+      <label>Letter spacing <input type="range" name="d:letter_spacing" min="0" max="0.3" step="0.01"></label>
+      <label>Word spacing <input type="range" name="d:word_spacing" min="0" max="0.5" step="0.01"></label>
+      <label>Line height <input type="range" name="d:line_height" min="1.2" max="2.4" step="0.05"></label>
+      <label>Line length (characters) <input type="range" name="d:measure" min="40" max="90" step="1"></label>
+      <label>Background <select name="d:bg"><option value="default">White</option><option value="cream">Cream</option><option value="blue">Light blue</option><option value="grey">Light grey</option></select></label>
+    </fieldset>
+    <button type="button" id="nr-settings-reset">Reset to preset</button>
+    <button type="button" id="nr-settings-close">Close</button>
+  </form>
+</div>
+
+<div class="nr-ruler" aria-hidden="true"></div>
+<div id="nr-status" class="nr-sr-only" aria-live="polite"></div>
+<script type="application/json" id="nr-config">{{ config_json }}</script>
+{% if inline_js %}<script>{{ inline_js }}</script>{% else %}<script src="{{ static_url }}/reader.js" defer></script>{% endif %}
+</body>
+</html>

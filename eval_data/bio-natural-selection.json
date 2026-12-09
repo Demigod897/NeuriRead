@@ -1,0 +1,29 @@
+{
+  "id": "bio-natural-selection",
+  "subject": "biology",
+  "source": "Hand-written seed section (not from a textbook). Replace with openly licensed textbook text, e.g. OpenStax.",
+  "license": "CC0 (project-written)",
+  "heading": "Natural Selection",
+  "paragraphs": [
+    "Natural selection is the engine that drives evolution; over time, the fittest survive and pass on their traits. Individuals in a population vary in their heritable traits, and this variation is the raw material on which natural selection acts.",
+    "Organisms produce more offspring than the environment can support. Offspring whose traits suit the environment have higher reproductive success, so those traits become more common in the population over generations. This process produces an adaptation: a heritable trait that increases fitness in a particular environment.",
+    "Natural selection acts on the phenotype, but evolution is a change in allele frequencies in the population. Fitness is measured by reproductive success, not by strength."
+  ],
+  "emphasis": [
+    "natural selection",
+    "adaptation"
+  ],
+  "expected_terms": [
+    "natural selection",
+    "evolution",
+    "traits",
+    "population",
+    "variation",
+    "offspring",
+    "reproductive success",
+    "adaptation",
+    "fitness",
+    "allele frequencies",
+    "phenotype"
+  ]
+}

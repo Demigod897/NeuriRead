@@ -1,0 +1,27 @@
+{
+  "id": "phy-newton-second-law",
+  "subject": "physics",
+  "source": "Hand-written seed section (not from a textbook). Replace with openly licensed textbook text, e.g. OpenStax.",
+  "license": "CC0 (project-written)",
+  "heading": "Newton's Second Law",
+  "paragraphs": [
+    "Newton's second law states that the acceleration of an object is directly proportional to the net force acting on it and inversely proportional to its mass. The net force is the vector sum of all forces acting on the object.",
+    "Mass is a measure of inertia, the tendency of an object to resist changes in its velocity. A larger mass requires a larger net force to produce the same acceleration. Because force and acceleration are vectors, the acceleration points in the direction of the net force.",
+    "The SI unit of force is the newton, defined as the force that gives a mass of one kilogram an acceleration of one metre per second squared."
+  ],
+  "emphasis": [
+    "net force",
+    "inertia"
+  ],
+  "expected_terms": [
+    "Newton's second law",
+    "acceleration",
+    "net force",
+    "mass",
+    "inertia",
+    "velocity",
+    "vector",
+    "newton",
+    "force"
+  ]
+}

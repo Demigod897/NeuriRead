@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuriRead: adapt a textbook chapter</title>
+<style>
+  body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+  fieldset, .card { border: 1px solid #6b7280; border-radius: .5rem; padding: 1rem; margin: 1rem 0; }
+  button { font: inherit; padding: .4rem 1rem; border: 1px solid #1d4ed8; background: #1d4ed8; color: #fff; border-radius: .35rem; cursor: pointer; }
+  button:disabled { background: #6b7280; border-color: #6b7280; }
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  .error { color: #9b1c1c; }
+  .muted { color: #4b5563; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; border-bottom: 1px solid #d1d5db; padding: .35rem; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Adapt a textbook chapter</h1>
+<p>Upload a PDF, DOCX or EPUB file (up to {{ max_mb }} MB). NeuriRead keeps every concept and technical term, and adds explanations and structure for autistic, ADHD and dyslexic readers.</p>
+
+<form id="upload-form">
+  <fieldset>
+    <legend>1. Choose a file</legend>
+    <label for="file">File</label>
+    <input id="file" name="file" type="file" accept=".pdf,.docx,.epub" required>
+    <p><label><input type="checkbox" name="training_opt_in" value="true"> Allow this document's adaptations to be used to train NeuriRead's own model later (off by default)</label></p>
+    <button type="submit">Upload and check cost</button>
+  </fieldset>
+</form>
+
+<div id="result" class="card" hidden aria-live="polite">
+  <h2>2. Check and adapt</h2>
+  <p><strong id="r-title"></strong> · <span id="r-sections"></span> sections</p>
+  <p>Estimated cost: <span id="r-cost"></span> <span class="muted">(model {{ model }}; nothing is sent to the model until you press Adapt)</span></p>
+  <button type="button" id="adapt">Adapt</button>
+  <p><progress id="r-progress" max="1" value="0" aria-label="Adaptation progress"></progress> <span id="r-status"></span></p>
+  <p id="r-read" hidden><a id="r-link" href="#">Open the reader</a></p>
+</div>
+<p id="error" class="error" role="alert"></p>
+
+<h2>Your documents</h2>
+{% if docs %}
+<table>
+  <thead><tr><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+  <tbody>
+  {% for d in docs %}
+  <tr><td>{{ d.title }}</td><td>{{ d.status }}</td>
+    <td><a href="/documents/{{ d.id }}/read">Read</a> · <button type="button" class="delete" data-id="{{ d.id }}" data-title="{{ d.title }}">Delete</button></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p>No documents yet.</p>{% endif %}
+
+<section class="card" aria-labelledby="privacy-h">
+  <h2 id="privacy-h">Privacy</h2>
+  <ul>
+    <li>Uploaded files and adaptations are stored only on this server, in <code>{{ uploads_dir }}</code> and its database.</li>
+    <li>Only the text of one section at a time is sent to the language model, never the whole file, and never anything about you.</li>
+    <li>Delete a document with its Delete button: this removes the file, its sections and its adaptations.</li>
+    <li>Adaptations are used to train a model only if you tick the box when uploading. It is off by default.</li>
+    <li>Adapted text is written by an AI model and checked automatically. Sentences that fail the checks are shown in their original form and marked.</li>
+  </ul>
+</section>
+</main>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  let docId = null;
+  const money = (e) => "$" + e.usd.toFixed(2) + " (" + (e.tokens_in + e.tokens_out).toLocaleString() + " tokens)";
+  async function errorText(r) { try { const j = await r.json(); return j.detail || r.statusText; } catch (e) { return r.statusText; } }
+
+  $("#upload-form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    $("#error").textContent = "";
+    const btn = ev.target.querySelector("button");
+    btn.disabled = true; btn.textContent = "Uploading and parsing…";
+    try {
+      const r = await fetch("/documents", { method: "POST", body: new FormData(ev.target) });
+      if (!r.ok) throw new Error(await errorText(r));
+      const d = await r.json();
+      docId = d.id;
+      $("#r-title").textContent = d.title;
+      $("#r-sections").textContent = d.sections;
+      $("#r-cost").textContent = money(d.estimate);
+      $("#r-link").href = "/documents/" + d.id + "/read";
+      $("#result").hidden = false;
+      $("#adapt").focus();
+    } catch (e) { $("#error").textContent = e.message; }
+    btn.disabled = false; btn.textContent = "Upload and check cost";
+  });
+
+  async function poll() {
+    const r = await fetch("/documents/" + docId);
+    const d = await r.json();
+    const p = d.progress;
+    $("#r-progress").max = p.total; $("#r-progress").value = p.done + p.failed;
+    $("#r-status").textContent = `${p.done} of ${p.total} sections done, ${p.flagged} with flags, ${p.failed} failed. Status: ${d.status}. Cost so far ${money(d.actual_cost)}.`;
+    if (d.running || d.status === "adapting") setTimeout(poll, 2000);
+    else { $("#r-read").hidden = false; $("#adapt").disabled = false; }
+  }
+  $("#adapt").addEventListener("click", async () => {
+    $("#adapt").disabled = true;
+    const r = await fetch("/documents/" + docId + "/adapt", { method: "POST" });
+    if (!r.ok) { $("#error").textContent = await errorText(r); $("#adapt").disabled = false; return; }
+    poll();
+  });
+
+  document.querySelectorAll(".delete").forEach((b) => b.addEventListener("click", async () => {
+    if (!confirm(`Delete "${b.dataset.title}" and all its adaptations? This cannot be undone.`)) return;
+    const r = await fetch("/documents/" + b.dataset.id, { method: "DELETE" });
+    if (r.ok) location.reload(); else $("#error").textContent = await errorText(r);
+  }));
+})();
+</script>
+</body>
+</html>

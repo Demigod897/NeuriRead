@@ -1,0 +1,185 @@
+/* NeuriRead reader. Profile settings arrive as CSS custom properties on <body> (design §4.7).
+   Colours are chosen for at least 4.5:1 contrast in every theme (NFR-1). */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url(fonts/AtkinsonHyperlegible-Regular.ttf) format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url(fonts/AtkinsonHyperlegible-Bold.ttf) format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --accent: #1d4ed8;      /* 6.7:1 on white */
+  --muted: #4b5563;       /* 7.6:1 on white */
+  --note-bg: #eef2ff;
+  --note-fg: #1e293b;
+  --flag-bg: #fff4d6;
+  --flag-fg: #5c3b00;
+  --panel-bg: #f7f7f8;
+  --border: #6b7280;
+  --focus: #b45309;
+  --speaking: #fde68a;
+  --dim: #6b7079;         /* 4.9:1 on white, 4.6:1 on cream */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg, #fff);
+  color: var(--fg, #1a1a1a);
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: var(--size, 1rem);
+  letter-spacing: var(--letter-spacing, 0);
+  word-spacing: var(--word-spacing, 0);
+  line-height: var(--line-height, 1.6);
+  text-align: left;            /* R10.2: left aligned, never justified */
+  hyphens: none;
+}
+
+/* ---------- low-sensory theme (R10.6) */
+body.theme-low-sensory {
+  --accent: #33506b;
+  --muted: #4a4f55;
+  --note-bg: #eceae4;
+  --note-fg: #2b2b2b;
+  --flag-bg: #efe7d6;
+  --flag-fg: #4d3a12;
+  --panel-bg: #eeece6;
+  --focus: #6b4e16;
+  --speaking: #e6dcc0;
+  --dim: #5f6166;
+}
+body.theme-low-sensory *, body.theme-low-sensory *::before, body.theme-low-sensory *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- layout */
+.nr-skip { position: absolute; left: -999px; }
+.nr-skip:focus { left: 1rem; top: 1rem; z-index: 100; background: var(--bg); padding: .5rem; }
+.nr-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.nr-toolbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; gap: .5rem; align-items: center;
+  padding: .5rem 1rem; background: var(--panel-bg); border-bottom: 1px solid var(--border);
+  font-size: .95rem; letter-spacing: 0; word-spacing: 0;
+}
+.nr-doc-title { font-weight: 700; margin-right: auto; }
+.nr-layout { display: flex; gap: 2rem; padding: 1rem; align-items: flex-start; }
+main { flex: 1 1 auto; max-width: calc(var(--measure, 70ch) + 4rem); margin: 0 auto; }
+main p, main li, main dd, .nr-preview, .nr-keypoints, .nr-steps { max-width: var(--measure, 70ch); }
+
+button, select, input { font: inherit; letter-spacing: 0; word-spacing: 0; }
+button {
+  min-height: 2.25rem; padding: .25rem .75rem; cursor: pointer;
+  border: 1px solid var(--border); border-radius: .35rem;
+  background: var(--bg, #fff); color: var(--fg, #1a1a1a);
+}
+button[aria-pressed="true"], button[aria-expanded="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- sections and blocks */
+.nr-section { margin-bottom: 3rem; }
+.nr-block { margin: 0 0 1.25rem; }
+.nr-heading { line-height: 1.3; }
+.nr-para { position: relative; }
+.nr-para > p, .nr-para > ul { margin: 0 0 .25rem; }
+.nr-para-toggle { font-size: .85rem; min-height: 2rem; padding: .1rem .6rem; color: var(--muted); }
+.nr-para-toggle[aria-pressed="true"] { color: #fff; }
+
+/* Adapted vs original: global setting XOR per-paragraph flip (R11.1, R11.2). */
+body.f-simplified .nr-para:not(.is-flipped) .nr-original,
+body.f-simplified .nr-para.is-flipped .nr-adapted,
+body:not(.f-simplified) .nr-para:not(.is-flipped) .nr-adapted,
+body:not(.f-simplified) .nr-para.is-flipped .nr-original { display: none; }
+
+/* Inline notes for figurative language and implicit meaning (R4.4). */
+.nr-note {
+  display: inline; padding: .05em .35em; border-radius: .25em;
+  background: var(--note-bg); color: var(--note-fg); font-size: .92em;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.nr-note-label { font-weight: 700; }
+body:not(.f-figurative) .nr-fig, body:not(.f-implicit) .nr-implicit { display: none; }
+
+/* Flagged sentences (R8.8, R11.3). */
+.nr-flagged { text-decoration: underline dotted var(--flag-fg); text-underline-offset: .2em; }
+.nr-flag-note, .nr-flag-summary {
+  background: var(--flag-bg); color: var(--flag-fg); font-size: .9em; padding: .05em .35em; border-radius: .25em;
+}
+.nr-flag-summary { padding: .5rem .75rem; }
+
+/* Study aids (R10.7, R10.8). */
+.nr-preview, .nr-keypoints, .nr-steps {
+  border-left: 4px solid var(--accent); padding: .5rem 1rem; background: var(--panel-bg);
+}
+.nr-preview h3, .nr-keypoints h3, .nr-steps h3 { margin: 0 0 .25rem; font-size: 1em; }
+.nr-preview p { margin: 0; }
+body:not(.f-preview) .nr-preview, body:not(.f-keypoints) .nr-keypoints, body:not(.f-steps) .nr-steps { display: none; }
+
+.nr-eq code { font-size: 1em; white-space: pre-wrap; }
+.nr-table { overflow-x: auto; }
+.nr-table table { border-collapse: collapse; }
+.nr-table th, .nr-table td { border: 1px solid var(--border); padding: .25rem .5rem; text-align: left; }
+.nr-figure figcaption { font-style: normal; color: var(--muted); }
+
+/* ---------- panels */
+.nr-panel { background: var(--panel-bg); border: 1px solid var(--border); border-radius: .5rem; padding: 1rem; }
+.nr-glossary { flex: 0 0 18rem; position: sticky; top: 4rem; max-height: calc(100vh - 5rem); overflow-y: auto; }
+body:not(.f-glossary-open) .nr-glossary { display: none; }
+.nr-glossary h2 { margin-top: 0; font-size: 1.15em; }
+.nr-glossary h3 { font-size: 1em; margin-bottom: .25rem; }
+.nr-glossary dt { font-weight: 700; margin-top: .5rem; }
+.nr-glossary dd { margin: 0; }
+
+.nr-settings {
+  position: fixed; z-index: 20; top: 4rem; right: 1rem; width: min(28rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 5rem); overflow-y: auto; letter-spacing: 0; word-spacing: 0; line-height: 1.5;
+}
+.nr-settings fieldset { border: 1px solid var(--border); margin: 0 0 1rem; }
+.nr-settings label { display: block; margin: .35rem 0; }
+.nr-settings input[type="range"] { width: 100%; }
+
+/* ---------- chunked view (R10.3) */
+.nr-chunk-nav { display: none; align-items: center; gap: .5rem; }
+body.f-chunked .nr-chunk-nav { display: inline-flex; }
+body.f-chunked .nr-chunk-hidden { display: none !important; }
+
+/* ---------- focus mode (R10.4) */
+/* Dimming is a colour change, not opacity, so dimmed text keeps >= 4.5:1 contrast. */
+body.f-focus main .nr-block:not(.is-current):not(:focus-within) { color: var(--dim); }
+body.f-focus main .nr-block:not(.is-current):not(:focus-within) .nr-heading { color: var(--dim); }
+body.f-focus main .nr-block.is-current { box-shadow: -6px 0 0 var(--accent); }
+
+/* ---------- reading ruler (R10.5) */
+.nr-ruler { display: none; }
+body.f-ruler .nr-ruler {
+  display: block; position: fixed; left: 0; right: 0; height: calc(var(--line-height, 1.6) * 1em);
+  pointer-events: none; background: rgba(253, 230, 138, .45); border-top: 2px solid var(--focus);
+  border-bottom: 2px solid var(--focus); z-index: 5;
+}
+
+/* ---------- text to speech (R12) */
+.nr-tts { display: inline-flex; align-items: center; gap: .35rem; }
+body:not(.f-tts) .nr-tts { display: none; }
+body.f-tts-prominent .nr-tts button { min-height: 3rem; font-size: 1.1rem; padding: .4rem 1rem; }
+.nr-speaking { background: var(--speaking); border-radius: .2em; }
+
+@media (max-width: 52rem) {
+  .nr-layout { flex-direction: column; }
+  .nr-glossary { position: static; flex-basis: auto; width: 100%; max-height: none; }
+}
+@media print {
+  .nr-toolbar, .nr-para-toggle, .nr-settings, .nr-ruler { display: none !important; }
+}

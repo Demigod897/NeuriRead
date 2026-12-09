@@ -1,0 +1,30 @@
+{
+  "id": "eco-supply-demand",
+  "subject": "economics",
+  "source": "Hand-written seed section (not from a textbook). Replace with openly licensed textbook text, e.g. OpenStax.",
+  "license": "CC0 (project-written)",
+  "heading": "Supply and Demand",
+  "paragraphs": [
+    "The law of demand says that, other things equal, the quantity demanded of a good falls as its price rises. The demand curve therefore slopes downward. The supply curve usually slopes upward, because producers are willing to supply more at higher prices.",
+    "The market reaches equilibrium where the supply curve and the demand curve cross. At the equilibrium price, the quantity demanded equals the quantity supplied. If the price is above the equilibrium price, there is a surplus; if it is below, there is a shortage.",
+    "A shift in the demand curve, for example caused by a change in consumer income, moves the market to a new equilibrium price and equilibrium quantity."
+  ],
+  "emphasis": [
+    "equilibrium price",
+    "law of demand"
+  ],
+  "expected_terms": [
+    "law of demand",
+    "quantity demanded",
+    "price",
+    "demand curve",
+    "supply curve",
+    "equilibrium",
+    "equilibrium price",
+    "quantity supplied",
+    "surplus",
+    "shortage",
+    "equilibrium quantity",
+    "consumer income"
+  ]
+}

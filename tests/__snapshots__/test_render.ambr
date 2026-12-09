@@ -1,0 +1,343 @@
+# serializer version: 1
+# name: test_snapshot_per_preset[adhd]
+  '''
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evolution</title>
+  <link rel="stylesheet" href="/static/reader.css"></head>
+  <body class="f-simplified f-preview f-keypoints f-steps f-chunked f-focus f-tts" style="--font: system-ui, -apple-system, &#34;Segoe UI&#34;, Roboto, &#34;Helvetica Neue&#34;, Arial, sans-serif; --size: 1.0rem; --letter-spacing: 0.0em; --word-spacing: 0.0em; --line-height: 1.6; --measure: 65ch; --bg: #ffffff; --fg: #1a1a1a">
+  <a class="nr-skip" href="#nr-main">Skip to text</a>
+  <header class="nr-toolbar" role="toolbar" aria-label="Reading tools">
+    <span class="nr-doc-title">Evolution</span>
+    <button type="button" id="nr-global-toggle" aria-pressed="true">Adapted text</button>
+    <button type="button" id="nr-glossary-toggle" aria-controls="nr-glossary" aria-expanded="false">Glossary</button>
+    <button type="button" id="nr-settings-toggle" aria-controls="nr-settings" aria-expanded="false">Settings</button>
+    <span class="nr-tts" role="group" aria-label="Read aloud">
+      <button type="button" id="nr-tts-prev" aria-label="Previous sentence">◀</button>
+      <button type="button" id="nr-tts-play" aria-pressed="false">Read aloud</button>
+      <button type="button" id="nr-tts-next" aria-label="Next sentence">▶</button>
+      <label for="nr-tts-rate">Speed</label>
+      <select id="nr-tts-rate">
+        <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+        <option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option>
+      </select>
+    </span>
+    <span class="nr-chunk-nav" role="group" aria-label="Chunks">
+      <button type="button" id="nr-chunk-prev">Previous part</button>
+      <progress id="nr-chunk-progress" max="1" value="0" aria-label="Reading progress"></progress>
+      <span id="nr-chunk-label"></span>
+      <button type="button" id="nr-chunk-next">Next part</button>
+    </span>
+  </header>
+  
+  <div class="nr-layout">
+  <main id="nr-main" tabindex="-1">
+  <h1>Evolution</h1>
+  <p class="nr-flag-summary" role="note"><span aria-hidden="true">⚑</span> 1 sentence in this document could not be adapted safely and is shown as in the original.</p>
+  <section class="nr-section" id="sec-1" aria-labelledby="sec-1-h">
+    <h2 id="sec-1-h" class="nr-block nr-heading">3.1 Natural Selection</h2>
+    <p class="nr-flag-summary" role="note"><span aria-hidden="true">⚑</span> 1 sentence in this section was not adapted.</p>
+    <aside class="nr-block nr-preview" aria-labelledby="sec-1-pv"><h3 id="sec-1-pv">What this section covers</h3><p>This section explains natural selection.</p></aside>
+    <div class="nr-block nr-para">
+      <p class="nr-adapted"><span class="nr-unit" data-sid="s-1-1"><span class="nr-s">Natural selection is the main cause of evolution (Darwin, 1859).</span> <span class="nr-note nr-fig"><span class="nr-note-label">Literal meaning:</span> “the engine that drives” means the main cause of</span> <span class="nr-note nr-implicit"><span class="nr-note-label">Implied:</span> Evolution would not happen in the same way without natural selection.</span></span> <span class="nr-unit" data-sid="s-1-2"><span class="nr-s nr-flagged">Speciation happens when populations become isolated.</span> <span class="nr-flag-note" role="note"><span aria-hidden="true">⚑</span> Not adapted: shown as in the original.</span></span> </p>
+      <p class="nr-original"><span class="nr-unit" data-sid="s-1-1"><span class="nr-s">Natural selection is the engine that drives evolution (Darwin, 1859).</span></span> <span class="nr-unit" data-sid="s-1-2"><span class="nr-s">Speciation happens when populations become isolated.</span></span> </p>
+      <button type="button" class="nr-para-toggle" aria-pressed="false">Show original</button>
+    </div>
+    <div class="nr-block nr-para nr-list">
+      <ul class="nr-adapted"><li><span class="nr-unit" data-sid="s-1-3"><span class="nr-s">Variation exists.</span></span> </li><li><span class="nr-unit" data-sid="s-1-4"><span class="nr-s">Offspring compete.</span></span> </li></ul>
+      <ul class="nr-original"><li><span class="nr-unit" data-sid="s-1-3"><span class="nr-s">Variation exists.</span></span> </li><li><span class="nr-unit" data-sid="s-1-4"><span class="nr-s">Offspring compete.</span></span> </li></ul>
+      <button type="button" class="nr-para-toggle" aria-pressed="false">Show original</button>
+    </div>
+    <div class="nr-block nr-eq" role="math" aria-label="p + q = 1"><code>p + q = 1</code></div>
+    <div class="nr-block nr-table" role="region" aria-label="Table" tabindex="0"><table><tr><td>Abad()</td></tr></table></div>
+    <figure class="nr-block nr-figure"><figcaption>Figure 3.2: Finch beaks</figcaption></figure>
+    <section class="nr-block nr-steps" aria-labelledby="sec-1-st"><h3 id="sec-1-st">Step by step</h3>
+      <ol><li>Populations become isolated.</li><li>They change separately.</li></ol>
+    </section>
+    <aside class="nr-block nr-keypoints" aria-labelledby="sec-1-kp"><h3 id="sec-1-kp">Key points</h3>
+      <ul><li>Natural selection causes evolution.</li><li>Variation exists.</li><li>Populations can split.</li></ul>
+    </aside>
+  </section>
+  </main>
+  
+  <aside id="nr-glossary" class="nr-panel nr-glossary" aria-labelledby="nr-glossary-h">
+    <h2 id="nr-glossary-h">Glossary</h2>
+    <h3>3.1 Natural Selection</h3>
+    <dl><dt>natural selection</dt><dd>A process.</dd></dl>
+  </aside>
+  </div>
+  
+  <div id="nr-settings" class="nr-panel nr-settings" role="dialog" aria-labelledby="nr-settings-h" hidden>
+    <h2 id="nr-settings-h">Reading settings</h2>
+    <form id="nr-settings-form">
+      <fieldset><legend>Start from a preset (you can combine them)</legend>
+        <label><input type="checkbox" name="preset" value="autism"> Autism</label>
+        <label><input type="checkbox" name="preset" value="adhd"> ADHD</label>
+        <label><input type="checkbox" name="preset" value="dyslexia"> Dyslexia</label>
+      </fieldset>
+      <fieldset><legend>Features</legend>
+        <label><input type="checkbox" name="f:simplified"> Show simplified sentences</label>
+        <label><input type="checkbox" name="f:figurative_inline"> Explain figurative language inline</label>
+        <label><input type="checkbox" name="f:implicit_inline"> Show implied meaning inline</label>
+        <label><input type="checkbox" name="f:preview"> Section preview at the top</label>
+        <label><input type="checkbox" name="f:key_points"> Key points at the end</label>
+        <label><input type="checkbox" name="f:steps"> Step-by-step lists</label>
+        <label><input type="checkbox" name="f:glossary_open"> Glossary panel open</label>
+        <label><input type="checkbox" name="f:focus_mode"> Focus mode (dim other paragraphs)</label>
+        <label><input type="checkbox" name="f:reading_ruler"> Reading ruler</label>
+        <label><input type="checkbox" name="f:low_sensory"> Low-sensory colours, no animation</label>
+        <label><input type="checkbox" name="f:tts_prominent"> Large read-aloud controls</label>
+        <label>Chunked view: sentences per part (0 = off) <input type="number" name="f:chunk_size" min="0" max="20" step="1"></label>
+      </fieldset>
+      <fieldset><legend>Display</legend>
+        <label>Font <select name="d:font"><option value="system">System sans-serif</option><option value="atkinson">Atkinson Hyperlegible</option><option value="verdana">Verdana</option></select></label>
+        <label>Text size <input type="range" name="d:font_size" min="0.8" max="2" step="0.05"></label>
+        <label>Letter spacing <input type="range" name="d:letter_spacing" min="0" max="0.3" step="0.01"></label>
+        <label>Word spacing <input type="range" name="d:word_spacing" min="0" max="0.5" step="0.01"></label>
+        <label>Line height <input type="range" name="d:line_height" min="1.2" max="2.4" step="0.05"></label>
+        <label>Line length (characters) <input type="range" name="d:measure" min="40" max="90" step="1"></label>
+        <label>Background <select name="d:bg"><option value="default">White</option><option value="cream">Cream</option><option value="blue">Light blue</option><option value="grey">Light grey</option></select></label>
+      </fieldset>
+      <button type="button" id="nr-settings-reset">Reset to preset</button>
+      <button type="button" id="nr-settings-close">Close</button>
+    </form>
+  </div>
+  
+  <div class="nr-ruler" aria-hidden="true"></div>
+  <div id="nr-status" class="nr-sr-only" aria-live="polite"></div>
+  <script type="application/json" id="nr-config">{"profile": {"presets": ["adhd"], "features": {"simplified": true, "figurative_inline": false, "implicit_inline": false, "preview": true, "key_points": true, "glossary_open": false, "steps": true, "chunk_size": 3, "focus_mode": true, "reading_ruler": false, "low_sensory": false, "tts": true, "tts_prominent": false}, "display": {"font": "system", "font_size": 1.0, "letter_spacing": 0.0, "word_spacing": 0.0, "line_height": 1.6, "measure": 65.0, "bg": "default"}}, "presets": {"autism": {"features": {"figurative_inline": true, "implicit_inline": true, "preview": true, "glossary_open": true, "low_sensory": true}, "display": {}}, "adhd": {"features": {"preview": true, "chunk_size": 3, "focus_mode": true}, "display": {"measure": 65}}, "dyslexia": {"features": {"reading_ruler": true, "tts_prominent": true}, "display": {"font": "atkinson", "letter_spacing": 0.05, "word_spacing": 0.15, "line_height": 1.8, "measure": 60, "bg": "cream"}}}, "base": {"features": {"simplified": true, "figurative_inline": false, "implicit_inline": false, "preview": false, "key_points": true, "glossary_open": false, "steps": true, "chunk_size": 0, "focus_mode": false, "reading_ruler": false, "low_sensory": false, "tts": true, "tts_prominent": false}, "display": {"font": "system", "font_size": 1.0, "letter_spacing": 0.0, "word_spacing": 0.0, "line_height": 1.6, "measure": 70, "bg": "default"}}}</script>
+  <script src="/static/reader.js" defer></script></body>
+  </html>
+  '''
+# ---
+# name: test_snapshot_per_preset[autism]
+  '''
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evolution</title>
+  <link rel="stylesheet" href="/static/reader.css"></head>
+  <body class="f-simplified f-figurative f-implicit f-preview f-keypoints f-steps theme-low-sensory f-tts f-glossary-open" style="--font: system-ui, -apple-system, &#34;Segoe UI&#34;, Roboto, &#34;Helvetica Neue&#34;, Arial, sans-serif; --size: 1.0rem; --letter-spacing: 0.0em; --word-spacing: 0.0em; --line-height: 1.6; --measure: 70ch; --bg: #f5f3ee; --fg: #262626">
+  <a class="nr-skip" href="#nr-main">Skip to text</a>
+  <header class="nr-toolbar" role="toolbar" aria-label="Reading tools">
+    <span class="nr-doc-title">Evolution</span>
+    <button type="button" id="nr-global-toggle" aria-pressed="true">Adapted text</button>
+    <button type="button" id="nr-glossary-toggle" aria-controls="nr-glossary" aria-expanded="true">Glossary</button>
+    <button type="button" id="nr-settings-toggle" aria-controls="nr-settings" aria-expanded="false">Settings</button>
+    <span class="nr-tts" role="group" aria-label="Read aloud">
+      <button type="button" id="nr-tts-prev" aria-label="Previous sentence">◀</button>
+      <button type="button" id="nr-tts-play" aria-pressed="false">Read aloud</button>
+      <button type="button" id="nr-tts-next" aria-label="Next sentence">▶</button>
+      <label for="nr-tts-rate">Speed</label>
+      <select id="nr-tts-rate">
+        <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+        <option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option>
+      </select>
+    </span>
+    <span class="nr-chunk-nav" role="group" aria-label="Chunks">
+      <button type="button" id="nr-chunk-prev">Previous part</button>
+      <progress id="nr-chunk-progress" max="1" value="0" aria-label="Reading progress"></progress>
+      <span id="nr-chunk-label"></span>
+      <button type="button" id="nr-chunk-next">Next part</button>
+    </span>
+  </header>
+  
+  <div class="nr-layout">
+  <main id="nr-main" tabindex="-1">
+  <h1>Evolution</h1>
+  <p class="nr-flag-summary" role="note"><span aria-hidden="true">⚑</span> 1 sentence in this document could not be adapted safely and is shown as in the original.</p>
+  <section class="nr-section" id="sec-1" aria-labelledby="sec-1-h">
+    <h2 id="sec-1-h" class="nr-block nr-heading">3.1 Natural Selection</h2>
+    <p class="nr-flag-summary" role="note"><span aria-hidden="true">⚑</span> 1 sentence in this section was not adapted.</p>
+    <aside class="nr-block nr-preview" aria-labelledby="sec-1-pv"><h3 id="sec-1-pv">What this section covers</h3><p>This section explains natural selection.</p></aside>
+    <div class="nr-block nr-para">
+      <p class="nr-adapted"><span class="nr-unit" data-sid="s-1-1"><span class="nr-s">Natural selection is the main cause of evolution (Darwin, 1859).</span> <span class="nr-note nr-fig"><span class="nr-note-label">Literal meaning:</span> “the engine that drives” means the main cause of</span> <span class="nr-note nr-implicit"><span class="nr-note-label">Implied:</span> Evolution would not happen in the same way without natural selection.</span></span> <span class="nr-unit" data-sid="s-1-2"><span class="nr-s nr-flagged">Speciation happens when populations become isolated.</span> <span class="nr-flag-note" role="note"><span aria-hidden="true">⚑</span> Not adapted: shown as in the original.</span></span> </p>
+      <p class="nr-original"><span class="nr-unit" data-sid="s-1-1"><span class="nr-s">Natural selection is the engine that drives evolution (Darwin, 1859).</span></span> <span class="nr-unit" data-sid="s-1-2"><span class="nr-s">Speciation happens when populations become isolated.</span></span> </p>
+      <button type="button" class="nr-para-toggle" aria-pressed="false">Show original</button>
+    </div>
+    <div class="nr-block nr-para nr-list">
+      <ul class="nr-adapted"><li><span class="nr-unit" data-sid="s-1-3"><span class="nr-s">Variation exists.</span></span> </li><li><span class="nr-unit" data-sid="s-1-4"><span class="nr-s">Offspring compete.</span></span> </li></ul>
+      <ul class="nr-original"><li><span class="nr-unit" data-sid="s-1-3"><span class="nr-s">Variation exists.</span></span> </li><li><span class="nr-unit" data-sid="s-1-4"><span class="nr-s">Offspring compete.</span></span> </li></ul>
+      <button type="button" class="nr-para-toggle" aria-pressed="false">Show original</button>
+    </div>
+    <div class="nr-block nr-eq" role="math" aria-label="p + q = 1"><code>p + q = 1</code></div>
+    <div class="nr-block nr-table" role="region" aria-label="Table" tabindex="0"><table><tr><td>Abad()</td></tr></table></div>
+    <figure class="nr-block nr-figure"><figcaption>Figure 3.2: Finch beaks</figcaption></figure>
+    <section class="nr-block nr-steps" aria-labelledby="sec-1-st"><h3 id="sec-1-st">Step by step</h3>
+      <ol><li>Populations become isolated.</li><li>They change separately.</li></ol>
+    </section>
+    <aside class="nr-block nr-keypoints" aria-labelledby="sec-1-kp"><h3 id="sec-1-kp">Key points</h3>
+      <ul><li>Natural selection causes evolution.</li><li>Variation exists.</li><li>Populations can split.</li></ul>
+    </aside>
+  </section>
+  </main>
+  
+  <aside id="nr-glossary" class="nr-panel nr-glossary" aria-labelledby="nr-glossary-h">
+    <h2 id="nr-glossary-h">Glossary</h2>
+    <h3>3.1 Natural Selection</h3>
+    <dl><dt>natural selection</dt><dd>A process.</dd></dl>
+  </aside>
+  </div>
+  
+  <div id="nr-settings" class="nr-panel nr-settings" role="dialog" aria-labelledby="nr-settings-h" hidden>
+    <h2 id="nr-settings-h">Reading settings</h2>
+    <form id="nr-settings-form">
+      <fieldset><legend>Start from a preset (you can combine them)</legend>
+        <label><input type="checkbox" name="preset" value="autism"> Autism</label>
+        <label><input type="checkbox" name="preset" value="adhd"> ADHD</label>
+        <label><input type="checkbox" name="preset" value="dyslexia"> Dyslexia</label>
+      </fieldset>
+      <fieldset><legend>Features</legend>
+        <label><input type="checkbox" name="f:simplified"> Show simplified sentences</label>
+        <label><input type="checkbox" name="f:figurative_inline"> Explain figurative language inline</label>
+        <label><input type="checkbox" name="f:implicit_inline"> Show implied meaning inline</label>
+        <label><input type="checkbox" name="f:preview"> Section preview at the top</label>
+        <label><input type="checkbox" name="f:key_points"> Key points at the end</label>
+        <label><input type="checkbox" name="f:steps"> Step-by-step lists</label>
+        <label><input type="checkbox" name="f:glossary_open"> Glossary panel open</label>
+        <label><input type="checkbox" name="f:focus_mode"> Focus mode (dim other paragraphs)</label>
+        <label><input type="checkbox" name="f:reading_ruler"> Reading ruler</label>
+        <label><input type="checkbox" name="f:low_sensory"> Low-sensory colours, no animation</label>
+        <label><input type="checkbox" name="f:tts_prominent"> Large read-aloud controls</label>
+        <label>Chunked view: sentences per part (0 = off) <input type="number" name="f:chunk_size" min="0" max="20" step="1"></label>
+      </fieldset>
+      <fieldset><legend>Display</legend>
+        <label>Font <select name="d:font"><option value="system">System sans-serif</option><option value="atkinson">Atkinson Hyperlegible</option><option value="verdana">Verdana</option></select></label>
+        <label>Text size <input type="range" name="d:font_size" min="0.8" max="2" step="0.05"></label>
+        <label>Letter spacing <input type="range" name="d:letter_spacing" min="0" max="0.3" step="0.01"></label>
+        <label>Word spacing <input type="range" name="d:word_spacing" min="0" max="0.5" step="0.01"></label>
+        <label>Line height <input type="range" name="d:line_height" min="1.2" max="2.4" step="0.05"></label>
+        <label>Line length (characters) <input type="range" name="d:measure" min="40" max="90" step="1"></label>
+        <label>Background <select name="d:bg"><option value="default">White</option><option value="cream">Cream</option><option value="blue">Light blue</option><option value="grey">Light grey</option></select></label>
+      </fieldset>
+      <button type="button" id="nr-settings-reset">Reset to preset</button>
+      <button type="button" id="nr-settings-close">Close</button>
+    </form>
+  </div>
+  
+  <div class="nr-ruler" aria-hidden="true"></div>
+  <div id="nr-status" class="nr-sr-only" aria-live="polite"></div>
+  <script type="application/json" id="nr-config">{"profile": {"presets": ["autism"], "features": {"simplified": true, "figurative_inline": true, "implicit_inline": true, "preview": true, "key_points": true, "glossary_open": true, "steps": true, "chunk_size": 0, "focus_mode": false, "reading_ruler": false, "low_sensory": true, "tts": true, "tts_prominent": false}, "display": {"font": "system", "font_size": 1.0, "letter_spacing": 0.0, "word_spacing": 0.0, "line_height": 1.6, "measure": 70.0, "bg": "default"}}, "presets": {"autism": {"features": {"figurative_inline": true, "implicit_inline": true, "preview": true, "glossary_open": true, "low_sensory": true}, "display": {}}, "adhd": {"features": {"preview": true, "chunk_size": 3, "focus_mode": true}, "display": {"measure": 65}}, "dyslexia": {"features": {"reading_ruler": true, "tts_prominent": true}, "display": {"font": "atkinson", "letter_spacing": 0.05, "word_spacing": 0.15, "line_height": 1.8, "measure": 60, "bg": "cream"}}}, "base": {"features": {"simplified": true, "figurative_inline": false, "implicit_inline": false, "preview": false, "key_points": true, "glossary_open": false, "steps": true, "chunk_size": 0, "focus_mode": false, "reading_ruler": false, "low_sensory": false, "tts": true, "tts_prominent": false}, "display": {"font": "system", "font_size": 1.0, "letter_spacing": 0.0, "word_spacing": 0.0, "line_height": 1.6, "measure": 70, "bg": "default"}}}</script>
+  <script src="/static/reader.js" defer></script></body>
+  </html>
+  '''
+# ---
+# name: test_snapshot_per_preset[dyslexia]
+  '''
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evolution</title>
+  <link rel="stylesheet" href="/static/reader.css"></head>
+  <body class="f-simplified f-keypoints f-steps f-ruler f-tts f-tts-prominent" style="--font: &#34;Atkinson Hyperlegible&#34;, Verdana, system-ui, -apple-system, &#34;Segoe UI&#34;, Roboto, &#34;Helvetica Neue&#34;, Arial, sans-serif; --size: 1.0rem; --letter-spacing: 0.05em; --word-spacing: 0.15em; --line-height: 1.8; --measure: 60ch; --bg: #fbf6e9; --fg: #1f1b16">
+  <a class="nr-skip" href="#nr-main">Skip to text</a>
+  <header class="nr-toolbar" role="toolbar" aria-label="Reading tools">
+    <span class="nr-doc-title">Evolution</span>
+    <button type="button" id="nr-global-toggle" aria-pressed="true">Adapted text</button>
+    <button type="button" id="nr-glossary-toggle" aria-controls="nr-glossary" aria-expanded="false">Glossary</button>
+    <button type="button" id="nr-settings-toggle" aria-controls="nr-settings" aria-expanded="false">Settings</button>
+    <span class="nr-tts" role="group" aria-label="Read aloud">
+      <button type="button" id="nr-tts-prev" aria-label="Previous sentence">◀</button>
+      <button type="button" id="nr-tts-play" aria-pressed="false">Read aloud</button>
+      <button type="button" id="nr-tts-next" aria-label="Next sentence">▶</button>
+      <label for="nr-tts-rate">Speed</label>
+      <select id="nr-tts-rate">
+        <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+        <option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option>
+      </select>
+    </span>
+    <span class="nr-chunk-nav" role="group" aria-label="Chunks">
+      <button type="button" id="nr-chunk-prev">Previous part</button>
+      <progress id="nr-chunk-progress" max="1" value="0" aria-label="Reading progress"></progress>
+      <span id="nr-chunk-label"></span>
+      <button type="button" id="nr-chunk-next">Next part</button>
+    </span>
+  </header>
+  
+  <div class="nr-layout">
+  <main id="nr-main" tabindex="-1">
+  <h1>Evolution</h1>
+  <p class="nr-flag-summary" role="note"><span aria-hidden="true">⚑</span> 1 sentence in this document could not be adapted safely and is shown as in the original.</p>
+  <section class="nr-section" id="sec-1" aria-labelledby="sec-1-h">
+    <h2 id="sec-1-h" class="nr-block nr-heading">3.1 Natural Selection</h2>
+    <p class="nr-flag-summary" role="note"><span aria-hidden="true">⚑</span> 1 sentence in this section was not adapted.</p>
+    <aside class="nr-block nr-preview" aria-labelledby="sec-1-pv"><h3 id="sec-1-pv">What this section covers</h3><p>This section explains natural selection.</p></aside>
+    <div class="nr-block nr-para">
+      <p class="nr-adapted"><span class="nr-unit" data-sid="s-1-1"><span class="nr-s">Natural selection is the main cause of evolution (Darwin, 1859).</span> <span class="nr-note nr-fig"><span class="nr-note-label">Literal meaning:</span> “the engine that drives” means the main cause of</span> <span class="nr-note nr-implicit"><span class="nr-note-label">Implied:</span> Evolution would not happen in the same way without natural selection.</span></span> <span class="nr-unit" data-sid="s-1-2"><span class="nr-s nr-flagged">Speciation happens when populations become isolated.</span> <span class="nr-flag-note" role="note"><span aria-hidden="true">⚑</span> Not adapted: shown as in the original.</span></span> </p>
+      <p class="nr-original"><span class="nr-unit" data-sid="s-1-1"><span class="nr-s">Natural selection is the engine that drives evolution (Darwin, 1859).</span></span> <span class="nr-unit" data-sid="s-1-2"><span class="nr-s">Speciation happens when populations become isolated.</span></span> </p>
+      <button type="button" class="nr-para-toggle" aria-pressed="false">Show original</button>
+    </div>
+    <div class="nr-block nr-para nr-list">
+      <ul class="nr-adapted"><li><span class="nr-unit" data-sid="s-1-3"><span class="nr-s">Variation exists.</span></span> </li><li><span class="nr-unit" data-sid="s-1-4"><span class="nr-s">Offspring compete.</span></span> </li></ul>
+      <ul class="nr-original"><li><span class="nr-unit" data-sid="s-1-3"><span class="nr-s">Variation exists.</span></span> </li><li><span class="nr-unit" data-sid="s-1-4"><span class="nr-s">Offspring compete.</span></span> </li></ul>
+      <button type="button" class="nr-para-toggle" aria-pressed="false">Show original</button>
+    </div>
+    <div class="nr-block nr-eq" role="math" aria-label="p + q = 1"><code>p + q = 1</code></div>
+    <div class="nr-block nr-table" role="region" aria-label="Table" tabindex="0"><table><tr><td>Abad()</td></tr></table></div>
+    <figure class="nr-block nr-figure"><figcaption>Figure 3.2: Finch beaks</figcaption></figure>
+    <section class="nr-block nr-steps" aria-labelledby="sec-1-st"><h3 id="sec-1-st">Step by step</h3>
+      <ol><li>Populations become isolated.</li><li>They change separately.</li></ol>
+    </section>
+    <aside class="nr-block nr-keypoints" aria-labelledby="sec-1-kp"><h3 id="sec-1-kp">Key points</h3>
+      <ul><li>Natural selection causes evolution.</li><li>Variation exists.</li><li>Populations can split.</li></ul>
+    </aside>
+  </section>
+  </main>
+  
+  <aside id="nr-glossary" class="nr-panel nr-glossary" aria-labelledby="nr-glossary-h">
+    <h2 id="nr-glossary-h">Glossary</h2>
+    <h3>3.1 Natural Selection</h3>
+    <dl><dt>natural selection</dt><dd>A process.</dd></dl>
+  </aside>
+  </div>
+  
+  <div id="nr-settings" class="nr-panel nr-settings" role="dialog" aria-labelledby="nr-settings-h" hidden>
+    <h2 id="nr-settings-h">Reading settings</h2>
+    <form id="nr-settings-form">
+      <fieldset><legend>Start from a preset (you can combine them)</legend>
+        <label><input type="checkbox" name="preset" value="autism"> Autism</label>
+        <label><input type="checkbox" name="preset" value="adhd"> ADHD</label>
+        <label><input type="checkbox" name="preset" value="dyslexia"> Dyslexia</label>
+      </fieldset>
+      <fieldset><legend>Features</legend>
+        <label><input type="checkbox" name="f:simplified"> Show simplified sentences</label>
+        <label><input type="checkbox" name="f:figurative_inline"> Explain figurative language inline</label>
+        <label><input type="checkbox" name="f:implicit_inline"> Show implied meaning inline</label>
+        <label><input type="checkbox" name="f:preview"> Section preview at the top</label>
+        <label><input type="checkbox" name="f:key_points"> Key points at the end</label>
+        <label><input type="checkbox" name="f:steps"> Step-by-step lists</label>
+        <label><input type="checkbox" name="f:glossary_open"> Glossary panel open</label>
+        <label><input type="checkbox" name="f:focus_mode"> Focus mode (dim other paragraphs)</label>
+        <label><input type="checkbox" name="f:reading_ruler"> Reading ruler</label>
+        <label><input type="checkbox" name="f:low_sensory"> Low-sensory colours, no animation</label>
+        <label><input type="checkbox" name="f:tts_prominent"> Large read-aloud controls</label>
+        <label>Chunked view: sentences per part (0 = off) <input type="number" name="f:chunk_size" min="0" max="20" step="1"></label>
+      </fieldset>
+      <fieldset><legend>Display</legend>
+        <label>Font <select name="d:font"><option value="system">System sans-serif</option><option value="atkinson">Atkinson Hyperlegible</option><option value="verdana">Verdana</option></select></label>
+        <label>Text size <input type="range" name="d:font_size" min="0.8" max="2" step="0.05"></label>
+        <label>Letter spacing <input type="range" name="d:letter_spacing" min="0" max="0.3" step="0.01"></label>
+        <label>Word spacing <input type="range" name="d:word_spacing" min="0" max="0.5" step="0.01"></label>
+        <label>Line height <input type="range" name="d:line_height" min="1.2" max="2.4" step="0.05"></label>
+        <label>Line length (characters) <input type="range" name="d:measure" min="40" max="90" step="1"></label>
+        <label>Background <select name="d:bg"><option value="default">White</option><option value="cream">Cream</option><option value="blue">Light blue</option><option value="grey">Light grey</option></select></label>
+      </fieldset>
+      <button type="button" id="nr-settings-reset">Reset to preset</button>
+      <button type="button" id="nr-settings-close">Close</button>
+    </form>
+  </div>
+  
+  <div class="nr-ruler" aria-hidden="true"></div>
+  <div id="nr-status" class="nr-sr-only" aria-live="polite"></div>
+  <script type="application/json" id="nr-config">{"profile": {"presets": ["dyslexia"], "features": {"simplified": true, "figurative_inline": false, "implicit_inline": false, "preview": false, "key_points": true, "glossary_open": false, "steps": true, "chunk_size": 0, "focus_mode": false, "reading_ruler": true, "low_sensory": false, "tts": true, "tts_prominent": true}, "display": {"font": "atkinson", "font_size": 1.0, "letter_spacing": 0.05, "word_spacing": 0.15, "line_height": 1.8, "measure": 60.0, "bg": "cream"}}, "presets": {"autism": {"features": {"figurative_inline": true, "implicit_inline": true, "preview": true, "glossary_open": true, "low_sensory": true}, "display": {}}, "adhd": {"features": {"preview": true, "chunk_size": 3, "focus_mode": true}, "display": {"measure": 65}}, "dyslexia": {"features": {"reading_ruler": true, "tts_prominent": true}, "display": {"font": "atkinson", "letter_spacing": 0.05, "word_spacing": 0.15, "line_height": 1.8, "measure": 60, "bg": "cream"}}}, "base": {"features": {"simplified": true, "figurative_inline": false, "implicit_inline": false, "preview": false, "key_points": true, "glossary_open": false, "steps": true, "chunk_size": 0, "focus_mode": false, "reading_ruler": false, "low_sensory": false, "tts": true, "tts_prominent": false}, "display": {"font": "system", "font_size": 1.0, "letter_spacing": 0.0, "word_spacing": 0.0, "line_height": 1.6, "measure": 70, "bg": "default"}}}</script>
+  <script src="/static/reader.js" defer></script></body>
+  </html>
+  '''
+# ---
